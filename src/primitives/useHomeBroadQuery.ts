@@ -7,7 +7,7 @@ const useHomeBroadQuery = (ids: Accessor<string[]>) => {
   return useQueries(() => ({
     queries: ids().map((id) => ({
       queryKey: [id, 'getHomeBroad'],
-      queryFn: () => getHomeBroad(id),
+      queryFn: ({ signal }) => getHomeBroad(id, signal),
       staleTime: 60000,
       refetchInterval: 60000,
       refetchIntervalInBackground: false,

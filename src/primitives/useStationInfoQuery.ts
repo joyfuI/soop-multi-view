@@ -7,7 +7,7 @@ const useStationInfoQuery = (ids: Accessor<string[]>) => {
   return useQueries(() => ({
     queries: ids().map((id) => ({
       queryKey: [id, 'getStationInfo'],
-      queryFn: () => getStationInfo(id),
+      queryFn: ({ signal }) => getStationInfo(id, signal),
       staleTime: Infinity,
       retry: 1,
       retryOnMount: true,

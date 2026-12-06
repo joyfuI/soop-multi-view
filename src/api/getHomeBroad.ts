@@ -20,9 +20,10 @@ export type GetHomeBroadResponse = {
   autoHashTags: string[];
 };
 
-const getHomeBroad = (userId: string) =>
+const getHomeBroad = (userId: string, signal?: AbortSignal) =>
   fetchJson<GetHomeBroadResponse>(
     `https://api-channel.sooplive.com/v1.1/channel/${encodeURIComponent(userId)}/home/section/broad`,
+    { signal },
   ).catch(() => Promise.resolve(null));
 
 export default getHomeBroad;
