@@ -399,26 +399,36 @@ const App = () => {
         />
 
         <For each={ids()}>
-          {(item) => (
-            <Player
-              displayState={state()[item]?.display ?? 'maximized'}
-              id={item}
-              layout={playerLayouts()[item]}
-              onChatVisibilityChange={(visible) => {
-                handleChatVisibilityChange(item, visible);
-              }}
-              onDisplayStateChange={(displayState) => {
-                handleDisplayStateChange(item, displayState);
-              }}
-              ref={(element) => {
-                if (element) {
-                  iframes.set(item, element);
-                } else {
-                  iframes.delete(item);
-                }
-              }}
-            />
-          )}
+          {(item) => {
+            const displayState = () => getDisplayState(state(), item);
+            // 한 번 표시한 플레이어는 다시 숨겨도 iframe을 유지한다.
+            const shouldMount = createMemo(
+              (mounted = false) => mounted || displayState() !== 'hidden',
+            );
+
+            return (
+              <Show when={shouldMount()}>
+                <Player
+                  displayState={displayState()}
+                  id={item}
+                  layout={playerLayouts()[item]}
+                  onChatVisibilityChange={(visible) => {
+                    handleChatVisibilityChange(item, visible);
+                  }}
+                  onDisplayStateChange={(displayState) => {
+                    handleDisplayStateChange(item, displayState);
+                  }}
+                  ref={(element) => {
+                    if (element) {
+                      iframes.set(item, element);
+                    } else {
+                      iframes.delete(item);
+                    }
+                  }}
+                />
+              </Show>
+            );
+          }}
         </For>
       </main>
     </div>
